@@ -1,0 +1,19 @@
+window.renderFuturePlan = function () {
+  const data = window.ERC_FUTURE;
+  const root = document.querySelector('#future-plan');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tags = { solar: '节气', festival: '节日', team: '团队节点' };
+  root.innerHTML = `<section class="future-directions"><div class="future-heading"><h3>ERC 的新方向</h3><span>拟拓展 · 节气、小节日与趣味互动</span></div><div class="direction-grid">${data.directions.map((item, index) => `<article class="direction-card"><p class="direction-number">方向 ${['一','二','三'][index]}</p><h4>${esc(item.title)}</h4><p>${esc(item.text)}</p><ul role="list">${item.examples.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></article>`).join('')}</div></section><article class="birthday-feature panel"><div class="birthday-story"><span class="pilot-state">${esc(data.birthday.status)}</span><h3>${esc(data.birthday.title)}</h3><p>${esc(data.birthday.text)}</p><div class="birthday-channels"><span>展示位置</span>${data.birthday.channels.map(c=>`<strong>${esc(c)}</strong>`).join('')}</div><a class="text-button" href="${esc(data.birthday.image)}" target="_blank" rel="noopener">查看完整海报 <span aria-hidden="true">↗</span></a></div><figure><a href="${esc(data.birthday.image)}" target="_blank" rel="noopener" aria-label="查看 11 月生日庆祝海报原图"><img src="${esc(data.birthday.image)}" width="3840" height="2160" loading="lazy" decoding="async" alt="11 月生日庆祝海报，展示九位生日同事的头像与姓名，以及11月30日下午2点15分在休息室庆祝的信息。"></a><figcaption>${esc(data.birthday.caption)}</figcaption></figure></article><section class="quarter-section"><div class="future-heading"><h3>季度重点</h3><span>2026 年 10 月 — 2027 年 3 月</span></div><div class="quarter-grid">${data.quarters.map(q=>`<article class="quarter-card panel"><header><h4>${esc(q.label)}</h4><p>${esc(q.period)}</p></header><ol role="list">${q.months.map(m=>`<li><span class="quarter-month">${esc(m.month)}</span><div><h5>${m.link?`<a href="${esc(m.link)}">${esc(m.title)} <span aria-hidden="true">↗</span></a>`:esc(m.title)}</h5><p>${esc(m.detail)}</p></div></li>`).join('')}</ol></article>`).join('')}</div><p class="outing-window">团队出游 <span>2027 年 3 月 — 4 月</span></p></section><section class="annual-section"><div class="future-heading"><h3>2027 · 值得期待的日子</h3><span>全年节点与活动构想</span></div><div class="calendar-toolbar"><div class="calendar-filters" role="group" aria-label="筛选年度节点">${[['all','全部'],['solar','传统节气'],['festival','节日庆祝'],['team','团队节点']].map(([value,label],i)=>`<button type="button" class="calendar-filter" data-filter="${value}" aria-pressed="${i===0}">${label}</button>`).join('')}</div><span id="calendar-count" role="status"></span></div><div id="annual-events"></div><div class="calendar-source"><a class="text-button" href="${esc(data.calendarSource)}" target="_blank" rel="noopener">2027 年历 <span aria-hidden="true">↗</span></a></div></section>`;
+  function renderCalendar(filter) {
+    const events = data.calendar.filter(e=>filter==='all'||e.type===filter);
+    const months = [...new Set(events.map(e=>e.month))];
+    root.querySelector('#annual-events').innerHTML = months.map(month=>`<section class="calendar-month"><h4>${month} 月</h4><ul class="calendar-events" role="list">${events.filter(e=>e.month===month).map(e=>`<li class="calendar-event ${e.type}"><time>${esc(e.date)}</time><div><h5>${esc(e.title)}</h5>${e.idea?`<p>${esc(e.idea)}</p>`:''}</div><span class="event-kind">${tags[e.type]}</span></li>`).join('')}</ul></section>`).join('');
+    root.querySelector('#calendar-count').textContent = `${events.length} 个节点`;
+  }
+  root.querySelector('.calendar-filters').addEventListener('click', event=>{
+    const button=event.target.closest('[data-filter]'); if(!button)return;
+    root.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
+    renderCalendar(button.dataset.filter);
+  });
+  renderCalendar('all');
+};

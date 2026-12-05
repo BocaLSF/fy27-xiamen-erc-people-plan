@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#23221f">
+  <meta name="description" content="ERC 季度规划：同事反馈、月度行动与未来规划。">
+  <title>ERC 季度规划</title>
+  <link rel="icon" href="assets/erc-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <script defer src="data/dashboard-data.js"></script>
+  <script defer src="assets/budget-math.js"></script>
+  <script defer src="assets/christmas.js"></script>
+  <script defer src="data/future-plan-data.js"></script>
+  <script defer src="assets/future-plan.js"></script>
+  <script defer src="assets/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#page-title">跳至正文</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#page-title" aria-label="ERC 季度规划首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M6.8 25.2L25.2 6.8"/><circle cx="16" cy="16" r="8"/></svg>
+        <span class="brand-name">ERC</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="presentation-button" id="presentation" type="button" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg><span>展示模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container masthead">
+      <div>
+        <h1 id="page-title" tabindex="-1">ERC 季度规划</h1>
+        <p class="subtitle" lang="en">Reflect. Recognize. Plan Ahead.</p>
+      </div>
+      <div class="planning-window"><span>规划周期</span><p>2026 年 10 月 <span aria-hidden="true">—</span> 2027 年 12 月</p></div>
+    </div>
+    <nav class="section-nav" aria-label="会议章节">
+      <div class="container nav-inner">
+        <a href="#feedback" aria-current="location"><span class="nav-number">01</span><span>上期反馈</span></a>
+        <a href="#monthly"><span class="nav-number">02</span><span>月度行动计划</span></a>
+        <a href="#roadmap"><span class="nav-number">03</span><span>未来规划</span></a>
+      </div>
+    </nav>
+    <div class="container content">
+      <section id="feedback" class="module">
+        <div class="section-heading">
+          <div><h2 tabindex="-1">上期反馈</h2><p class="section-description" id="feedback-source"></p></div>
+          <a class="text-button source-button" href="source/26-npi-erc-poll-results.pdf" target="_blank" rel="noopener">调查原文 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="feedback-overview" id="feedback-overview"></div>
+        <div class="themes-grid">
+          <article class="panel highlights-panel">
+            <div class="panel-heading"><div><h3>值得肯定</h3></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div>
+            <div class="keyword-list" id="positive-keywords" role="group" aria-label="正面反馈主题"></div>
+            <div class="positive-insight" id="positive-insight"></div>
+          </article>
+          <article class="panel improvements-panel">
+            <div class="panel-heading"><div><h3>改进方向</h3></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17 18 5M7 5h11v11"/></svg></div>
+            <div id="improvement-list" class="improvement-list"></div>
+          </article>
+        </div>
+        <div class="voices-bar"><button class="text-button" type="button" id="all-voices">查看同事原话 <span aria-hidden="true">↗</span></button></div>
+      </section>
+      <section id="monthly" class="module monthly-module">
+        <div class="section-heading"><div><h2 tabindex="-1">月度行动计划</h2></div></div>
+        <div id="christmas-planner"></div>
+        <div class="monthly-grid" id="monthly-plans"></div>
+      </section>
+      <section id="roadmap" class="module roadmap-module">
+        <div class="section-heading"><div><h2 tabindex="-1">未来规划</h2><p class="section-description">季度重点 · 全年展望</p></div></div>
+        <div id="future-plan"></div>
+      </section>
+      <footer class="footer"><div class="footer-brand">ERC</div></footer>
+    </div>
+  </main>
+  <dialog id="voices-dialog" aria-labelledby="voices-title"><div class="dialog-header"><div><h2 id="voices-title">同事原话</h2></div><button class="icon-button" type="button" data-close aria-label="关闭同事原话"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg></button></div><div id="voices-content"></div></dialog>
+  <div class="status-message" role="status" id="status-message"></div>
+  <noscript><p class="noscript" lang="zh-CN">请启用 JavaScript 查看页面。</p></noscript>
+</body>
+</html>
